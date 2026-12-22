@@ -1,0 +1,56 @@
+# These jobs run the same commands that were run locally (see README, "Results").
+# This workflow has never run on GitHub: the repository has not been pushed.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Typecheck, lint, test, export
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Dependency versions match the Expo SDK
+        run: npx expo install --check
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test -- --ci
+      - name: Export the iOS JavaScript bundle
+        run: npx expo export --platform ios --output-dir dist
+
+  # UNVERIFIED. Written from the local commands but never run. Manual trigger only, because a
+  # macOS runner is slow and the Xcode version on it may not match the one used locally (27.3).
+  ios-build:
+    name: iOS Release build for the simulator (unverified)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run prebuild
+        env:
+          LANG: en_US.UTF-8
+      - name: Build
+        working-directory: ios
+        run: >
+          xcodebuild -workspace FleetPulse.xcworkspace -scheme FleetPulse
+          -configuration Release -sdk iphonesimulator
+          -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
