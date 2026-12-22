@@ -33,7 +33,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SettingsProvider store={store} defaultBaseUrl={DEFAULT_BASE_URL}>
+      <SettingsProvider store={store}>
         <HttpApiFromSettings>{children}</HttpApiFromSettings>
       </SettingsProvider>
     </QueryClientProvider>

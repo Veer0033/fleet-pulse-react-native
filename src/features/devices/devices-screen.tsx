@@ -28,6 +28,7 @@ export function DevicesScreen() {
 
   return (
     <FlatList
+      testID="devices-list"
       data={devices}
       keyExtractor={(device) => device.id}
       contentInsetAdjustmentBehavior="automatic"

@@ -69,6 +69,7 @@ export function TemperatureChart({ readings, windowEndMs, windowMinutes }: Tempe
         {model ? (
           <Svg width={width} height={height} importantForAccessibility="no-hide-descendants">
             <Rect
+              testID="chart-band"
               x={model.band.x}
               y={model.band.y}
               width={model.band.width}
@@ -123,6 +124,7 @@ export function TemperatureChart({ readings, windowEndMs, windowMinutes }: Tempe
               </SvgText>
             ))}
             <Path
+              testID="chart-line"
               d={model.linePath}
               stroke={colors.chart.line}
               strokeWidth={2.5}

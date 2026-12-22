@@ -10,6 +10,8 @@ export interface KeyValueStorage {
 export const BASE_URL_KEY = 'fleetpulse.baseUrl';
 
 export interface SettingsStore {
+  /** What `resetBaseUrl` returns and what is used when nothing valid is saved. */
+  readonly defaultBaseUrl: string;
   /** The saved address if it is still valid, otherwise the default. Never throws. */
   loadBaseUrl(): Promise<string>;
   /** Saves a validated address. Returns the failure reason instead of storing a bad value. */
@@ -22,6 +24,7 @@ export function createSettingsStore(
   defaultUrl: string = DEFAULT_BASE_URL,
 ): SettingsStore {
   return {
+    defaultBaseUrl: defaultUrl,
     async loadBaseUrl() {
       try {
         const saved = await storage.getItem(BASE_URL_KEY);

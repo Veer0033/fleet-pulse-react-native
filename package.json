@@ -57,6 +57,7 @@
     ],
     "collectCoverageFrom": [
       "src/**/*.{ts,tsx}"
-    ]
+    ],
+    "globalSetup": "<rootDir>/jest.global-setup.js"
   }
 }

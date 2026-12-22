@@ -42,6 +42,7 @@ export function DeviceDetailScreen() {
 
   return (
     <ScrollView
+      testID="detail-scroll"
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={{ padding: spacing.lg, gap: spacing.lg }}
       refreshControl={

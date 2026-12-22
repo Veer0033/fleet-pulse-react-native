@@ -24,11 +24,9 @@ const SettingsContext = createContext<SettingsContextValue | null>(null);
 
 export function SettingsProvider({
   store,
-  defaultBaseUrl,
   children,
 }: {
   store: SettingsStore;
-  defaultBaseUrl: string;
   children: ReactNode;
 }) {
   const [baseUrl, setBaseUrl] = useState<string | null>(null);
@@ -56,6 +54,7 @@ export function SettingsProvider({
     setBaseUrl(await store.resetBaseUrl());
   }, [store]);
 
+  const defaultBaseUrl = store.defaultBaseUrl;
   const value = useMemo(
     () => ({ baseUrl, defaultBaseUrl, save, reset }),
     [baseUrl, defaultBaseUrl, save, reset],

@@ -111,10 +111,11 @@ export function createHttpApi(options: HttpApiOptions): FleetApi {
     listDevices: (signal) => get('/v1/devices', deviceListSchema, signal),
     getDevice: async (id, signal) => get(devicePath(id), deviceSchema, signal),
     listReadings: async (id, query: ReadingsQuery = {}, signal) => {
-      const params = new URLSearchParams();
-      if (query.minutes !== undefined) params.set('minutes', String(query.minutes));
-      if (query.limit !== undefined) params.set('limit', String(query.limit));
-      const qs = params.toString();
+      // Built by hand: React Native's URLSearchParams has been incomplete in the past.
+      const params: string[] = [];
+      if (query.minutes !== undefined) params.push(`minutes=${encodeURIComponent(query.minutes)}`);
+      if (query.limit !== undefined) params.push(`limit=${encodeURIComponent(query.limit)}`);
+      const qs = params.join('&');
       return get(`${devicePath(id)}/readings${qs ? `?${qs}` : ''}`, readingListSchema, signal);
     },
     getInsight: async (id, signal) => get(`${devicePath(id)}/insight`, insightSchema, signal),
