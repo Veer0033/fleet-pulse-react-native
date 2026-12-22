@@ -16,6 +16,8 @@ interface TemperatureChartProps {
   windowMinutes: number;
 }
 
+// Screen padding + card padding + card border, on both sides.
+const FALLBACK_INSET = 2 * (spacing.lg + spacing.lg + 1);
 const BASE_HEIGHT = 200;
 const BASE_LABEL = 11;
 
@@ -26,8 +28,12 @@ const BASE_LABEL = 11;
  */
 export function TemperatureChart({ readings, windowEndMs, windowMinutes }: TemperatureChartProps) {
   const { colors } = useTheme();
-  const { fontScale } = useWindowDimensions();
-  const [width, setWidth] = useState(0);
+  const { fontScale, width: windowWidth } = useWindowDimensions();
+  const [measuredWidth, setMeasuredWidth] = useState(0);
+  // Seen once on a device, not reproduced afterwards: on a cold start the chart area stayed blank,
+  // which means no usable layout event had arrived. Until one does, draw at the width this screen
+  // normally gives the chart (window minus screen and card padding); a real measurement replaces it.
+  const width = measuredWidth > 0 ? measuredWidth : Math.max(0, windowWidth - FALLBACK_INSET);
 
   // Axis labels are SVG text, which the OS does not scale; follow the font scale by hand, capped.
   const scale = Math.min(Math.max(fontScale, 1), 1.5);
@@ -35,7 +41,7 @@ export function TemperatureChart({ readings, windowEndMs, windowMinutes }: Tempe
   const height = BASE_HEIGHT * Math.min(scale, 1.25);
 
   const onLayout = (event: LayoutChangeEvent) =>
-    setWidth(Math.floor(event.nativeEvent.layout.width));
+    setMeasuredWidth(Math.floor(event.nativeEvent.layout.width));
 
   const model =
     width > 0

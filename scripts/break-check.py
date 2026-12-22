@@ -29,6 +29,7 @@ MUTATIONS=[
  ("insight card: hide source badge","src/ui/insight-card.tsx","<SourceBadge source={insight.source} model={insight.model} />","{null}"),
  ("devices: no error state (show spinner forever)","src/features/devices/devices-screen.tsx","if (!query.data) return <ErrorView error={query.error} onRetry={() => void refetch()} />;","if (!query.data) return <LoadingView label=\"Loading devices\" />;"),
  ("state screens: drawn under the header (no automatic inset)","src/ui/state-views.tsx","      testID=\"state-screen\"\n      contentInsetAdjustmentBehavior=\"automatic\"","      testID=\"state-screen\""),
+ ("chart: no fallback width before layout","src/ui/temperature-chart.tsx","measuredWidth > 0 ? measuredWidth : Math.max(0, windowWidth - FALLBACK_INSET)","measuredWidth"),
  ("palette: low-contrast textSecondary (light)","src/ui/theme.tsx","textSecondary: '#4A5260',\n  border: '#D5DAE2',","textSecondary: '#9AA1AD',\n  border: '#D5DAE2',"),
 ]
 only=sys.argv[1:]

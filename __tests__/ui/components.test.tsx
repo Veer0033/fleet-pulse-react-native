@@ -91,15 +91,27 @@ describe('TemperatureChart', () => {
     );
   });
 
-  it('draws the shaded 2 to 8 degree band and the line once it has a width', async () => {
+  it('draws the shaded 2 to 8 degree band and the line, sized to the measured width', async () => {
     await renderThemed(<TemperatureChart {...props} />);
-    expect(screen.queryByTestId('chart-band', HIDDEN)).toBeNull();
     await fireEvent(screen.getByRole('image'), 'layout', layout(320));
     const band = screen.getByTestId('chart-band', HIDDEN);
     expect(band.props.fill).toEqual(svgColor(lightPalette.chart.band));
     expect(Number(band.props.height)).toBeGreaterThan(0);
-    expect(Number(band.props.width)).toBeGreaterThan(200);
+    // The plot is the measured width minus the axis label column and the right padding.
+    expect(Number(band.props.width)).toBeGreaterThan(250);
+    expect(Number(band.props.width)).toBeLessThan(320);
     expect(String(screen.getByTestId('chart-line', HIDDEN).props.d)).toMatch(/^M[\d.]+ [\d.]+ L/);
+  });
+
+  it('is never blank while it waits for a layout event: it draws at a fallback width first', async () => {
+    await renderThemed(<TemperatureChart {...props} />);
+    // Host elements are live: read the number now, before the layout event changes it.
+    const widthBefore = Number(screen.getByTestId('chart-band', HIDDEN).props.width);
+    expect(widthBefore).toBeGreaterThan(0);
+
+    await fireEvent(screen.getByRole('image'), 'layout', layout(200));
+    const widthAfter = Number(screen.getByTestId('chart-band', HIDDEN).props.width);
+    expect(widthAfter).toBeLessThan(widthBefore);
   });
 
   it('uses the dark palette in dark mode', async () => {
