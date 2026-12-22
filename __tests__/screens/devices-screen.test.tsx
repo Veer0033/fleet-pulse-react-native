@@ -6,12 +6,23 @@ import { createFakeApi, fixtures } from '@/data/fake-api';
 
 import { renderApp } from '../support/harness';
 
+/**
+ * Found on a real device, not by the first tests: a loading or error state drawn in a plain View
+ * sat under the large-title header. State screens must live in a scroll view with an automatic
+ * content inset, which is what keeps content below the native header.
+ */
+function expectBelowHeader() {
+  const host = screen.getByTestId('state-screen');
+  expect(host.props.contentInsetAdjustmentBehavior).toBe('automatic');
+}
+
 describe('Devices screen', () => {
   it('shows a loading state until the list arrives', async () => {
     const api = createFakeApi();
     api.state.delayMs.devices = 500;
     await renderApp({ api });
     expect(screen.getByText('Loading devices')).toBeTruthy();
+    expectBelowHeader();
     expect(screen.queryByText('Vaccine Fridge')).toBeNull();
     await act(async () => void (await jest.advanceTimersByTimeAsync(500)));
     await waitFor(() => expect(screen.getByText('Vaccine Fridge')).toBeTruthy());
@@ -62,6 +73,7 @@ describe('Devices screen', () => {
     await renderApp({ api });
     await waitFor(() => expect(screen.getByText('Cannot reach the server')).toBeTruthy());
     expect(screen.getByText(/server address in Settings/)).toBeTruthy();
+    expectBelowHeader();
 
     api.state.devices = fixtures.devices;
     await fireEvent.press(screen.getByRole('button', { name: 'Retry' }));

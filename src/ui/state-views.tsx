@@ -1,4 +1,6 @@
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, ScrollView, View, type ScrollViewProps } from 'react-native';
+
+import type { ReactNode } from 'react';
 
 import { describeError } from '@/data/errors';
 
@@ -12,6 +14,30 @@ const centered = {
   gap: spacing.md,
   padding: spacing.xl,
 } as const;
+
+/**
+ * Full-screen host for a loading, error or empty state. It is a scroll view because a navigation
+ * header (large title) pads and collapses through the scroll view's automatic content inset, and
+ * a plain View would be drawn under the header. The state is centered in the space that is left.
+ */
+export function StateScreen({
+  children,
+  refreshControl,
+}: {
+  children: ReactNode;
+  refreshControl?: ScrollViewProps['refreshControl'];
+}) {
+  return (
+    <ScrollView
+      testID="state-screen"
+      contentInsetAdjustmentBehavior="automatic"
+      refreshControl={refreshControl}
+      contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
+    >
+      {children}
+    </ScrollView>
+  );
+}
 
 export function LoadingView({ label }: { label: string }) {
   const { colors } = useTheme();

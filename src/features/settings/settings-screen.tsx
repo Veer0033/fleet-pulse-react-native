@@ -9,7 +9,7 @@ import { AppText } from '@/ui/app-text';
 import { Button } from '@/ui/button';
 import { Card } from '@/ui/card';
 import { Icon } from '@/ui/icon';
-import { LoadingView } from '@/ui/state-views';
+import { LoadingView, StateScreen } from '@/ui/state-views';
 import { radius, spacing, useTheme } from '@/ui/theme';
 
 export function SettingsScreen() {
@@ -20,7 +20,13 @@ export function SettingsScreen() {
   const [draft, setDraft] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
 
-  if (settings.baseUrl === null) return <LoadingView label="Loading settings" />;
+  if (settings.baseUrl === null) {
+    return (
+      <StateScreen>
+        <LoadingView label="Loading settings" />
+      </StateScreen>
+    );
+  }
 
   const text = draft ?? settings.baseUrl;
   const parsed = parseBaseUrl(text);

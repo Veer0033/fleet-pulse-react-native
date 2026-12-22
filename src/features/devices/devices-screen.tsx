@@ -6,7 +6,7 @@ import { formatClock } from '@/domain/format';
 import { usePullToRefresh } from '@/hooks/use-pull-to-refresh';
 import { AppText } from '@/ui/app-text';
 import { Button } from '@/ui/button';
-import { EmptyView, ErrorView, LoadingView } from '@/ui/state-views';
+import { EmptyView, ErrorView, LoadingView, StateScreen } from '@/ui/state-views';
 import { spacing, useTheme } from '@/ui/theme';
 
 import { DeviceRow } from './device-row';
@@ -18,8 +18,20 @@ export function DevicesScreen() {
   const { refetch } = query;
   const { refreshing, onRefresh } = usePullToRefresh(refetch);
 
-  if (query.isPending) return <LoadingView label="Loading devices" />;
-  if (!query.data) return <ErrorView error={query.error} onRetry={() => void refetch()} />;
+  if (query.isPending) {
+    return (
+      <StateScreen>
+        <LoadingView label="Loading devices" />
+      </StateScreen>
+    );
+  }
+  if (!query.data) {
+    return (
+      <StateScreen>
+        <ErrorView error={query.error} onRetry={() => void refetch()} />
+      </StateScreen>
+    );
+  }
 
   const devices = query.data.items;
   const refreshControl = (
@@ -40,12 +52,14 @@ export function DevicesScreen() {
         ) : undefined
       }
       ListEmptyComponent={
-        <EmptyView
-          title="No devices yet"
-          message="The server has no devices to show. Pull down to refresh."
-          actionLabel="Refresh"
-          onAction={() => void refetch()}
-        />
+        <View style={{ flex: 1, justifyContent: 'center' }}>
+          <EmptyView
+            title="No devices yet"
+            message="The server has no devices to show. Pull down to refresh."
+            actionLabel="Refresh"
+            onAction={() => void refetch()}
+          />
+        </View>
       }
       renderItem={({ item }) => (
         <DeviceRow

@@ -126,6 +126,9 @@ describe('Device detail screen', () => {
     await open({ api, initialUrl: '/device/dev-999' });
     await waitFor(() => expect(screen.getByText('Device not found')).toBeTruthy());
     expect(screen.getByText('No device with id dev-999.')).toBeTruthy();
+    expect(screen.getByTestId('state-screen').props.contentInsetAdjustmentBehavior).toBe(
+      'automatic',
+    );
     expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy();
   });
 

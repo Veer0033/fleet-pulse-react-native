@@ -17,7 +17,7 @@ import { AppText } from '@/ui/app-text';
 import { Card } from '@/ui/card';
 import { BatteryMetric, MetricTile, SignalMetric } from '@/ui/device-metrics';
 import { InsightCard } from '@/ui/insight-card';
-import { EmptyView, ErrorView, LoadingView } from '@/ui/state-views';
+import { EmptyView, ErrorView, LoadingView, StateScreen } from '@/ui/state-views';
 import { StatusChip } from '@/ui/status-chip';
 import { TemperatureChart } from '@/ui/temperature-chart';
 import { spacing, useTheme } from '@/ui/theme';
@@ -35,9 +35,19 @@ export function DeviceDetailScreen() {
     Promise.all([device.refetch(), readings.refetch(), insight.refetch()]),
   );
 
-  if (device.isPending) return <LoadingView label="Loading device" />;
+  if (device.isPending) {
+    return (
+      <StateScreen>
+        <LoadingView label="Loading device" />
+      </StateScreen>
+    );
+  }
   if (!device.data) {
-    return <ErrorView error={device.error} onRetry={() => void device.refetch()} />;
+    return (
+      <StateScreen>
+        <ErrorView error={device.error} onRetry={() => void device.refetch()} />
+      </StateScreen>
+    );
   }
 
   return (
