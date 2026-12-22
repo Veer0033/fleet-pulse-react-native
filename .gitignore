@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Generated native projects: recreate with `npm run prebuild` (see README and docs/adr/0001)
+/ios
+/android
+
+# Native signing material
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Metro and debug logs
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# Local env and machine files
+.env
+.env.*
+.DS_Store
+local.properties
+
+# TypeScript, Jest, coverage
+*.tsbuildinfo
+coverage/
+
+# IDE folders
+.idea/
+.vscode/

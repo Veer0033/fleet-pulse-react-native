@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Fleet Pulse",
+    "slug": "fleet-pulse-react-native",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "fleetpulse",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "com.example.fleetpulse",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.example.fleetpulse"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#0A6EBD"
+        }
+      ]
+    ]
+  }
+}
