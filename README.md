@@ -128,7 +128,7 @@ Prerequisites (versions I used): macOS with Xcode 27.3 and an iOS simulator, Nod
 CocoaPods 1.17.0 (`pod` needs `LANG=en_US.UTF-8` in the shell). Nothing is installed globally.
 
 ```sh
-git clone <this repository> fleet-pulse-react-native
+git clone https://github.com/Veer0033/fleet-pulse-react-native.git
 cd fleet-pulse-react-native
 npm ci
 npm run check                       # tsc, eslint, prettier, jest (179 tests)
