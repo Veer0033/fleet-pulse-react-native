@@ -27,7 +27,7 @@ MUTATIONS=[
  ("settings: save does not persist","src/data/settings-store.ts","await storage.setItem(BASE_URL_KEY, parsed.url);","// no-op"),
  ("detail: insight blocks chart (readings wait on insight)","src/features/detail/device-detail-screen.tsx","{readings.isPending ? (","{readings.isPending || insight.isPending ? ("),
  ("insight card: hide source badge","src/ui/insight-card.tsx","<SourceBadge source={insight.source} model={insight.model} />","{null}"),
- ("devices: no error state (show spinner forever)","src/features/devices/devices-screen.tsx","if (!query.data) return <ErrorView error={query.error} onRetry={() => void refetch()} />;","if (!query.data) return <LoadingView label=\"Loading devices\" />;"),
+ ("devices: no error state (show spinner forever)","src/features/devices/devices-screen.tsx","<ErrorView error={query.error} onRetry={() => void refetch()} />\n      </StateScreen>\n    );\n  }\n\n  const devices","<LoadingView label=\"Loading devices\" />\n      </StateScreen>\n    );\n  }\n\n  const devices"),
  ("state screens: drawn under the header (no automatic inset)","src/ui/state-views.tsx","      testID=\"state-screen\"\n      contentInsetAdjustmentBehavior=\"automatic\"","      testID=\"state-screen\""),
  ("chart: no fallback width before layout","src/ui/temperature-chart.tsx","measuredWidth > 0 ? measuredWidth : Math.max(0, windowWidth - FALLBACK_INSET)","measuredWidth"),
  ("chart: ignore label spacing (always 4 time labels)","src/domain/chart.ts","const tickCount = Math.min(MAX_X_TICKS, Math.max(MIN_X_TICKS, fitting));","const tickCount = MAX_X_TICKS;"),

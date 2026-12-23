@@ -47,14 +47,14 @@ linked and unused by this app's code is measured.
 
 **Registry latest versus what SDK 58 asks for (checked on 2026-12-22):**
 
-| Package | npm latest | What I use | Where that came from |
-|---|---|---|---|
-| react-native | 0.89.1 | 0.88.2 | The version `expo install` gives for SDK 58 |
-| react, react-dom | 19.3.1 | 19.3.0 | SDK 58's pin; see Finding 3 |
-| typescript | 7.1.2 | ~6.0.3 | SDK 58's pin |
-| @react-native-async-storage/async-storage | 3.2.1 | 2.2.0 | SDK 58's pin |
-| react-native-svg | 15.16.2 | 15.16.0 | SDK 58's pin |
-| eslint | 10.17.0 | ^9.39.5 | The range `expo install` chose |
+| Package                                   | npm latest | What I use | Where that came from                        |
+| ----------------------------------------- | ---------- | ---------- | ------------------------------------------- |
+| react-native                              | 0.89.1     | 0.88.2     | The version `expo install` gives for SDK 58 |
+| react, react-dom                          | 19.3.1     | 19.3.0     | SDK 58's pin; see Finding 3                 |
+| typescript                                | 7.1.2      | ~6.0.3     | SDK 58's pin                                |
+| @react-native-async-storage/async-storage | 3.2.1      | 2.2.0      | SDK 58's pin                                |
+| react-native-svg                          | 15.16.2    | 15.16.0    | SDK 58's pin                                |
+| eslint                                    | 10.17.0    | ^9.39.5    | The range `expo install` chose              |
 
 I used the SDK's versions in every row, because the point of an SDK is that its set was tested
 together, and `npx expo install --check` is the quickest way to see that it still is. I did not test
