@@ -36,5 +36,6 @@ Use Expo SDK 58 (React Native 0.88.2, the New Architecture, Hermes) with Expo Ro
 
 - Bare React Native CLI: full control, but this app has no use for it, and the upgrade work between
   React Native versions would be mine.
-- Expo Go only: no native build, but it hides the real app size and startup, and the Android and iOS
-  Go clients ship their own module set. Kept as a fallback in case the dev build could not be built.
+- Expo Go only: no native build, but it hides the real app size and startup, and Expo Go carries a
+  fixed set of native modules, so what runs there is not what would ship. Kept as a fallback in case
+  the dev build could not be built; it was not needed.
