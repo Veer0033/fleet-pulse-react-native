@@ -30,9 +30,10 @@ export function TemperatureChart({ readings, windowEndMs, windowMinutes }: Tempe
   const { colors } = useTheme();
   const { fontScale, width: windowWidth } = useWindowDimensions();
   const [measuredWidth, setMeasuredWidth] = useState(0);
-  // Seen once on a device, not reproduced afterwards: on a cold start the chart area stayed blank,
-  // which means no usable layout event had arrived. Until one does, draw at the width this screen
-  // normally gives the chart (window minus screen and card padding); a real measurement replaces it.
+  // Seen once on a device and not reproduced: the chart area stayed blank on a cold start while the
+  // rest of the card was loaded, which fits a layout event that never arrived (width stayed 0).
+  // Until a measurement arrives, draw at the width this screen normally gives the chart (window
+  // minus screen and card padding); the real measurement replaces it.
   const width = measuredWidth > 0 ? measuredWidth : Math.max(0, windowWidth - FALLBACK_INSET);
 
   // Axis labels are SVG text, which the OS does not scale; follow the font scale by hand, capped.
@@ -51,6 +52,8 @@ export function TemperatureChart({ readings, windowEndMs, windowMinutes }: Tempe
           windowMinutes,
           width,
           height,
+          // A label like "10:07 PM" is about 4.5 em wide; leave room so labels never touch.
+          minLabelSpacing: labelSize * 6,
           padding: {
             top: labelSize,
             right: spacing.md,

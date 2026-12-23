@@ -22,6 +22,22 @@ describe('StatusChip', () => {
     expect(screen.getByText(status)).toBeTruthy();
     expect(screen.getByLabelText(spoken)).toBeTruthy();
   });
+
+  it('draws its icon larger when the system text size is larger', async () => {
+    // jest-expo reports a font scale of 2; the chip icon is 14 points at scale 1.
+    const iconWidth = (node: unknown): number | undefined => {
+      if (Array.isArray(node)) return node.map(iconWidth).find((w) => w !== undefined);
+      if (!node || typeof node !== 'object') return undefined;
+      const { type, props, children } = node as {
+        type?: string;
+        props?: { width?: number };
+        children?: unknown;
+      };
+      return type === 'RNSVGSvgView' ? props?.width : iconWidth(children);
+    };
+    await renderThemed(<StatusChip status="WARN" />);
+    expect(iconWidth(screen.toJSON())).toBe(28);
+  });
 });
 
 describe('InsightCard', () => {
@@ -112,6 +128,36 @@ describe('TemperatureChart', () => {
     await fireEvent(screen.getByRole('image'), 'layout', layout(200));
     const widthAfter = Number(screen.getByTestId('chart-band', HIDDEN).props.width);
     expect(widthAfter).toBeLessThan(widthBefore);
+  });
+
+  it('shows fewer time labels when the chart is narrow, so they never overlap', async () => {
+    // SVG text is not a Text component: its string sits in the `content` prop of a TSpan host node.
+    const timeLabels = () => {
+      const found: string[] = [];
+      const walk = (node: unknown): void => {
+        if (Array.isArray(node)) return node.forEach(walk);
+        if (!node || typeof node !== 'object') return;
+        const { type, props, children } = node as {
+          type?: string;
+          props?: { content?: unknown };
+          children?: unknown;
+        };
+        const content = props?.content;
+        if (type === 'RNSVGTSpan' && typeof content === 'string') {
+          if (/^\d{1,2}:\d{2}\s?[AP]M$/.test(content)) found.push(content);
+        }
+        walk(children);
+      };
+      walk(screen.toJSON());
+      return found.length;
+    };
+    await renderThemed(<TemperatureChart {...props} />);
+    await fireEvent(screen.getByRole('image'), 'layout', layout(360));
+    expect(timeLabels()).toBe(4);
+
+    await fireEvent(screen.getByRole('image'), 'layout', layout(200));
+    expect(timeLabels()).toBeLessThan(4);
+    expect(timeLabels()).toBeGreaterThanOrEqual(2);
   });
 
   it('uses the dark palette in dark mode', async () => {

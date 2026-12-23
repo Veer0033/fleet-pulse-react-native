@@ -18,6 +18,11 @@ export interface ChartInput {
   padding: ChartPadding;
   band?: { minC: number; maxC: number };
   time?: TimeOptions;
+  /**
+   * Smallest distance between two time labels, in the same units as `width`. The chart shows as
+   * many of 2 to 4 evenly spaced labels as fit. Omit it for the default of 4.
+   */
+  minLabelSpacing?: number;
 }
 
 export interface ChartPoint {
@@ -39,6 +44,9 @@ export interface ChartModel {
   xTicks: { label: string; x: number }[];
   yDomain: { minC: number; maxC: number };
 }
+
+const MIN_X_TICKS = 2;
+const MAX_X_TICKS = 4;
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
@@ -105,8 +113,12 @@ export function buildChartModel(input: ChartInput): ChartModel {
   }
 
   const xTicks: ChartModel['xTicks'] = [];
-  const tickMinutes = windowMinutes / 3;
-  for (let i = 0; i <= 3; i++) {
+  const fitting = input.minLabelSpacing
+    ? Math.floor((plot.right - plot.left) / input.minLabelSpacing) + 1
+    : MAX_X_TICKS;
+  const tickCount = Math.min(MAX_X_TICKS, Math.max(MIN_X_TICKS, fitting));
+  const tickMinutes = windowMinutes / (tickCount - 1);
+  for (let i = 0; i < tickCount; i++) {
     const ms = startMs + i * tickMinutes * 60_000;
     xTicks.push({ label: formatClockMs(ms, input.time), x: xFor(ms) });
   }

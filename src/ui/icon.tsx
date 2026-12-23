@@ -1,6 +1,13 @@
+import { useWindowDimensions } from 'react-native';
 import Svg, { Circle, Path, Polygon, Rect } from 'react-native-svg';
 
 import type { IconName } from '@/domain/format';
+
+/** Icons sit next to text, so they follow the text size: font scale, floored at 1 and capped at 2. */
+export function useIconScale(): number {
+  const { fontScale } = useWindowDimensions();
+  return Math.min(Math.max(fontScale, 1), 2);
+}
 
 interface IconProps {
   name: IconName;
@@ -10,10 +17,11 @@ interface IconProps {
 
 /** Small stroke icons on a 24 by 24 grid. Decorative: the text next to them carries the meaning. */
 export function Icon({ name, size = 16, color }: IconProps) {
+  const px = size * useIconScale();
   return (
     <Svg
-      width={size}
-      height={size}
+      width={px}
+      height={px}
       viewBox="0 0 24 24"
       fill="none"
       stroke={color}
@@ -64,10 +72,11 @@ export function BatteryGlyph({
   size?: number;
 }) {
   const fillWidth = (Math.max(0, Math.min(100, pct)) / 100) * 15;
+  const px = size * useIconScale();
   return (
     <Svg
-      width={size * 1.4}
-      height={size}
+      width={px * 1.4}
+      height={px}
       viewBox="0 0 28 18"
       accessible={false}
       importantForAccessibility="no-hide-descendants"
@@ -89,10 +98,11 @@ export function SignalGlyph({
   color: string;
   size?: number;
 }) {
+  const px = size * useIconScale();
   return (
     <Svg
-      width={size}
-      height={size}
+      width={px}
+      height={px}
       viewBox="0 0 18 18"
       accessible={false}
       importantForAccessibility="no-hide-descendants"

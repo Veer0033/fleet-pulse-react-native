@@ -73,6 +73,30 @@ describe('buildChartModel', () => {
     expect(model.xTicks[3]?.x).toBe(model.plot.right);
   });
 
+  it('drops time labels, keeping the first and last, when they would not fit', () => {
+    // The plot is 330 - 30 - 10 = 290 wide: 100 apart fits 3 labels, 200 apart fits 2.
+    const three = buildChartModel({ ...base, readings, minLabelSpacing: 100 });
+    expect(three.xTicks).toHaveLength(3);
+    expect(three.xTicks[0]?.x).toBe(three.plot.left);
+    expect(three.xTicks[2]?.x).toBe(three.plot.right);
+
+    const two = buildChartModel({ ...base, readings, minLabelSpacing: 200 });
+    expect(two.xTicks).toHaveLength(2);
+    expect(two.xTicks[0]?.x).toBe(two.plot.left);
+    expect(two.xTicks[1]?.x).toBe(two.plot.right);
+
+    // Even an absurd spacing keeps both ends of the window labelled.
+    expect(buildChartModel({ ...base, readings, minLabelSpacing: 5000 }).xTicks).toHaveLength(2);
+  });
+
+  it('never puts two kept time labels closer than the requested spacing', () => {
+    for (const spacing of [40, 60, 80, 100, 140, 200]) {
+      const { xTicks } = buildChartModel({ ...base, readings, minLabelSpacing: spacing });
+      const gaps = xTicks.slice(1).map((t, i) => t.x - (xTicks[i]?.x ?? 0));
+      if (xTicks.length > 2) for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(spacing);
+    }
+  });
+
   it('places y ticks inside the plot, every 2 degrees for a small range', () => {
     const values = model.yTicks.map((t) => t.value);
     expect(values).toEqual([2, 4, 6, 8, 10]);
