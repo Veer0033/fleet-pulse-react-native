@@ -184,3 +184,7 @@ line by line by the owner.
   not triage.
 - Next: try the build without the unused native modules, add a Maestro flow, run the macOS CI job once,
   and try the Android target.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
